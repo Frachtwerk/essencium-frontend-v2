@@ -62,6 +62,7 @@ function ResetPasswordPage(): React.ReactElement {
   })
 
   const mutation = useMutation({
+    meta: { successToast: false, errorToast: false },
     mutationFn: async (data: ResetPasswordForm) => {
       const { error, response } = await requestResetToken({
         client: baseClient,

@@ -1,4 +1,8 @@
-import { useMutation, type UseMutationResult } from '@tanstack/react-query'
+import {
+  useMutation,
+  type MutationMeta,
+  type UseMutationResult,
+} from '@tanstack/react-query'
 
 import type {
   Options,
@@ -7,13 +11,16 @@ import type {
 } from '@/generated/client'
 import { sendContactRequestMutation } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 
-export function useSendContactRequest(): UseMutationResult<
+export function useSendContactRequest(
+  meta?: MutationMeta,
+): UseMutationResult<
   unknown,
   SendContactRequestError,
   Options<SendContactRequestData>
 > {
   return useMutation(
-    sendContactRequestMutation({ client: authenticatedClient }),
+    withMeta(sendContactRequestMutation({ client: authenticatedClient }), meta),
   )
 }

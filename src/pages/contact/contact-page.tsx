@@ -7,7 +7,6 @@ import {
 import { Link } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import {
   contactFormSchema,
@@ -58,7 +57,10 @@ export function ContactPage(): React.ReactElement {
 
   const { data: currentUser } = useCurrentUser()
 
-  const { mutate: sendMessage, isPending } = useSendContactRequest()
+  const { mutate: sendMessage, isPending } = useSendContactRequest({
+    successToast: 'contact.sendSuccess',
+    errorToast: 'contact.sendError',
+  })
 
   const form = useForm<ContactFormValues>({
     resolver: zodFormResolver(contactFormSchema),
@@ -77,10 +79,8 @@ export function ContactPage(): React.ReactElement {
       },
       {
         onSuccess: () => {
-          toast.success(t('contact.sendSuccess'))
           form.reset(defaultContactFormValues)
         },
-        onError: () => toast.error(t('contact.sendError')),
       },
     )
   }

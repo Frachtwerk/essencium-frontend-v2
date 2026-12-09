@@ -1,5 +1,9 @@
 import '@/styles/globals.css'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+  MutationCache,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
   HeadContent,
@@ -19,8 +23,20 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/context/auth-context'
+import { showErrorToast, showSuccessToast } from '@/lib/mutation-toast'
 
-export const queryClient = new QueryClient()
+export const queryClient = new QueryClient({
+  mutationCache: new MutationCache({
+    onSuccess: (data, _variables, _context, mutation) =>
+      showSuccessToast(
+        mutation.meta?.successToast,
+        mutation.meta?.method,
+        data,
+      ),
+    onError: (error, _variables, _context, mutation) =>
+      showErrorToast(mutation.meta?.errorToast, mutation.meta?.method, error),
+  }),
+})
 
 export interface RouterContext {
   queryClient: QueryClient
@@ -50,7 +66,7 @@ function RootComponent(): JSX.Element {
                   <Outlet />
                 </Suspense>
               </ErrorBoundary>
-              <Toaster />
+              <Toaster position="top-right" closeButton />
             </AuthProvider>
           </TooltipProvider>
         </ThemeProvider>

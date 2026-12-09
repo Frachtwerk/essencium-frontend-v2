@@ -1,7 +1,6 @@
 import { RiDeleteBinLine, RiEditLine } from '@remixicon/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { CanAccess } from '@/components/shared/can-access'
 import { Button } from '@/components/ui/button'
@@ -27,7 +26,10 @@ export function TranslationRow({
 }: Readonly<TranslationRowProps>): React.ReactElement {
   const { t } = useTranslation()
 
-  const updateTranslation = useUpdateTranslation()
+  const updateTranslation = useUpdateTranslation({
+    successToast: 'translations.saveSuccess',
+    errorToast: 'translations.saveError',
+  })
 
   const label = entry.key.split('.').pop()
 
@@ -39,10 +41,8 @@ export function TranslationRow({
       { path: { locale, key: entry.key }, body: draft },
       {
         onSuccess: () => {
-          toast.success(t('translations.saveSuccess'))
           setDraft(undefined)
         },
-        onError: () => toast.error(t('translations.saveError')),
       },
     )
   }

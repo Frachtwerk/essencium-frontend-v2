@@ -2,7 +2,6 @@ import { RiTranslate2 } from '@remixicon/react'
 import { getRouteApi } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { TranslationGroupNode } from './translation-group-node'
 
@@ -33,7 +32,10 @@ export function TranslationsPage(): React.ReactElement {
 
   const { data: entries } = useTranslations(locale)
 
-  const deleteTranslation = useDeleteTranslation()
+  const deleteTranslation = useDeleteTranslation({
+    successToast: 'translations.deleteSuccess',
+    errorToast: 'translations.deleteError',
+  })
 
   const [keyToDelete, setKeyToDelete] = useState<string | undefined>(undefined)
 
@@ -47,10 +49,8 @@ export function TranslationsPage(): React.ReactElement {
       { path: { key: keyToDelete } },
       {
         onSuccess: () => {
-          toast.success(t('translations.deleteSuccess'))
           setKeyToDelete(undefined)
         },
-        onError: () => toast.error(t('translations.deleteError')),
       },
     )
   }

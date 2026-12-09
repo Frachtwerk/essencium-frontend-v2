@@ -2,7 +2,6 @@ import { RiAddLine, RiDeleteBinLine, RiEditLine } from '@remixicon/react'
 import { getRouteApi } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { RoleFormDialog } from './role-form-dialog'
 
@@ -38,7 +37,10 @@ export function RolesListPage(): React.ReactElement {
     size,
     sort: ['name,asc'],
   })
-  const deleteRole = useDeleteRole()
+  const deleteRole = useDeleteRole({
+    successToast: 'roles.deleteSuccess',
+    errorToast: 'roles.deleteError',
+  })
 
   const [formOpen, setFormOpen] = useState(false)
   const [editingRole, setEditingRole] = useState<Role | undefined>(undefined)
@@ -60,10 +62,8 @@ export function RolesListPage(): React.ReactElement {
       { path: { name: roleToDelete.name } },
       {
         onSuccess: () => {
-          toast.success(t('roles.deleteSuccess'))
           setRoleToDelete(undefined)
         },
-        onError: () => toast.error(t('roles.deleteError')),
       },
     )
   }

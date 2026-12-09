@@ -3,7 +3,6 @@ import { getRouteApi } from '@tanstack/react-router'
 import type { SortingState, Updater } from '@tanstack/react-table'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { AllApiTokensFilterBar } from './all-api-tokens-filter-bar'
 import { AllApiTokensTable } from './all-api-tokens-table'
@@ -54,8 +53,14 @@ export function AllApiTokensView({
   const { t } = useTranslation()
   const { data: tokensByUser } = useFindAllAdminApiTokens()
 
-  const revokeApiToken = useRevokeApiToken()
-  const deleteApiToken = useDeleteApiToken()
+  const revokeApiToken = useRevokeApiToken({
+    successToast: 'apiTokens.revokeSuccess',
+    errorToast: 'apiTokens.revokeError',
+  })
+  const deleteApiToken = useDeleteApiToken({
+    successToast: 'apiTokens.deleteSuccess',
+    errorToast: 'apiTokens.deleteError',
+  })
 
   const {
     adminPage: page,
@@ -135,10 +140,8 @@ export function AllApiTokensView({
       },
       {
         onSuccess: () => {
-          toast.success(t('apiTokens.revokeSuccess'))
           setTokenToRevoke(undefined)
         },
-        onError: () => toast.error(t('apiTokens.revokeError')),
       },
     )
   }
@@ -149,10 +152,8 @@ export function AllApiTokensView({
       { path: { id: tokenToDelete.id as unknown as number } },
       {
         onSuccess: () => {
-          toast.success(t('apiTokens.deleteSuccess'))
           setTokenToDelete(undefined)
         },
-        onError: () => toast.error(t('apiTokens.deleteError')),
       },
     )
   }

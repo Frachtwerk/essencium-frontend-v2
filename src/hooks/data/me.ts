@@ -2,6 +2,7 @@ import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
+  type MutationMeta,
   type UseMutationResult,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
@@ -22,10 +23,12 @@ import {
   getMeOptions,
   getMeQueryKey,
   getMyRightsOptions,
+  updateMePartialMutation,
   updatePasswordMutation,
 } from '@/generated/client/@tanstack/react-query.gen'
 import { updateMePartial } from '@/generated/client/sdk.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 
 /** Canonical cache key for the current-user query — shared by useGetMe, useUpdateMePartial and useCurrentUser. */
 export const meQueryKey = getMeQueryKey({ client: authenticatedClient })
@@ -59,7 +62,9 @@ export function useMyRights(): UseSuspenseQueryResult<
   return useSuspenseQuery(getMyRightsOptions({ client: authenticatedClient }))
 }
 
-export function useUpdateMePartial(): UseMutationResult<
+export function useUpdateMePartial(
+  meta?: MutationMeta,
+): UseMutationResult<
   UpdateMePartialResponse,
   UpdateMePartialError,
   { body: UpdateMePartialBody }
@@ -77,20 +82,23 @@ export function useUpdateMePartial(): UseMutationResult<
       })
       return data
     },
+    meta: { ...updateMePartialMutation().meta, ...meta },
     onSuccess: updated => {
       queryClient.setQueryData(meQueryKey, updated)
     },
   })
 }
 
-export function useUpdateMePassword(): UseMutationResult<
+export function useUpdateMePassword(
+  meta?: MutationMeta,
+): UseMutationResult<
   UpdatePasswordResponse,
   UpdatePasswordError,
   Options<UpdatePasswordData>
 > {
   const queryClient = useQueryClient()
   return useMutation({
-    ...updatePasswordMutation({ client: authenticatedClient }),
+    ...withMeta(updatePasswordMutation({ client: authenticatedClient }), meta),
     onSuccess: updated => {
       queryClient.setQueryData(meQueryKey, updated)
     },

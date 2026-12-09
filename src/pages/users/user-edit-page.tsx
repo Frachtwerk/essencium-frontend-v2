@@ -1,6 +1,5 @@
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { UserForm } from './user-form'
 import type { UserFormValues } from './user-form-schema'
@@ -19,7 +18,10 @@ export function UserEditPage(): React.ReactElement {
   const id = Number(userId)
   const navigate = useNavigate()
   const { data: user } = useFindByIdUser(id)
-  const updateUser = useUpdateUser()
+  const updateUser = useUpdateUser({
+    successToast: 'users.updateSuccess',
+    errorToast: 'users.saveError',
+  })
 
   const initialValues: UserFormValues = {
     firstName: user.firstName ?? '',
@@ -50,10 +52,8 @@ export function UserEditPage(): React.ReactElement {
       { path: { id }, body },
       {
         onSuccess: () => {
-          toast.success(t('users.updateSuccess'))
           void navigate({ to: '/users' })
         },
-        onError: () => toast.error(t('users.saveError')),
       },
     )
   }

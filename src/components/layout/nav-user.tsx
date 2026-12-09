@@ -4,10 +4,8 @@ import {
   RiSettings3Line,
   RiUserLine,
 } from '@remixicon/react'
-import { useMutation } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import {
@@ -40,17 +38,10 @@ export function NavUser(): React.ReactElement {
   const { data: user } = useCurrentUser()
   const { logout } = useAuth()
   const { isMobile } = useSidebar()
-  const navigate = useNavigate()
 
   const fullName =
     [user.firstName, user.lastName].filter(Boolean).join(' ') ||
     (user.email ?? '')
-
-  const logoutMutation = useMutation({
-    mutationFn: () => logout(),
-    onSuccess: () => void navigate({ to: '/login' }),
-    onError: () => toast.error(t('auth.logoutFailed')),
-  })
 
   return (
     <SidebarMenu>
@@ -100,10 +91,7 @@ export function NavUser(): React.ReactElement {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() => logoutMutation.mutate()}
-              disabled={logoutMutation.isPending}
-            >
+            <DropdownMenuItem onClick={() => logout()}>
               <RiLogoutBoxRLine className="size-4" />
               {t('navigation.logout')}
             </DropdownMenuItem>

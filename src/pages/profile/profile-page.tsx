@@ -1,7 +1,5 @@
-import { useNavigate } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { ChangePasswordForm } from './change-password-form'
 import { ProfileForm } from './profile-form'
@@ -32,12 +30,17 @@ import { zodFormResolver } from '@/lib/zod-resolver'
 export function ProfilePage(): React.ReactElement {
   const { t } = useTranslation()
   const { logout } = useAuth()
-  const navigate = useNavigate()
 
   const { data: currentUser } = useGetMe()
-  const { mutate: updateCurrentUser, isPending } = useUpdateMePartial()
+  const { mutate: updateCurrentUser, isPending } = useUpdateMePartial({
+    successToast: 'profile.updateSuccess',
+    errorToast: 'profile.saveError',
+  })
   const { mutate: updateCurrentUserPassword, isPending: isPasswordPending } =
-    useUpdateMePassword()
+    useUpdateMePassword({
+      successToast: 'profile.tabs.changePassword.form.updateSuccess',
+      errorToast: 'profile.tabs.changePassword.form.saveError',
+    })
 
   const initialValues: ProfileFormValues = {
     ...defaultProfileFormValues,
@@ -75,10 +78,8 @@ export function ProfilePage(): React.ReactElement {
       { body: changedValues },
       {
         onSuccess: () => {
-          toast.success(t('profile.updateSuccess'))
           form.reset(values)
         },
-        onError: () => toast.error(t('profile.saveError')),
       },
     )
   }
@@ -93,17 +94,10 @@ export function ProfilePage(): React.ReactElement {
       },
       {
         onSuccess: () => {
-          toast.success(t('profile.tabs.changePassword.form.updateSuccess'))
           changePasswordForm.reset(defaultChangePasswordFormValues)
           // The password already changed, so the current session is stale.
-          // The user is always redirected to /login — even if the
-          // logout request itself fails.
-          void logout()
-            .catch(() => toast.error(t('auth.logoutFailed')))
-            .finally(() => navigate({ to: '/login' }))
+          logout()
         },
-        onError: () =>
-          toast.error(t('profile.tabs.changePassword.form.saveError')),
       },
     )
   }

@@ -1,4 +1,5 @@
 import { useTheme } from 'next-themes'
+import { useTranslation } from 'react-i18next'
 import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import {
   CircleCheckIcon,
@@ -10,6 +11,7 @@ import {
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme()
+  const { t } = useTranslation()
 
   return (
     <Sonner
@@ -31,6 +33,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         } as React.CSSProperties
       }
       toastOptions={{
+        closeButtonAriaLabel: t('common.close'),
         classNames: {
           toast: 'cn-toast',
         },

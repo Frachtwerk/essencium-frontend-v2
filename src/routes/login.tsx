@@ -153,6 +153,7 @@ function LoginPage(): React.ReactElement {
 
   const loginMutation = useMutation({
     mutationFn: () => login(email, password),
+    meta: { successToast: false, errorToast: false },
     onSuccess: () => void navigate({ href: takeRedirectTarget() }),
   })
 

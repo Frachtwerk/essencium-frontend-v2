@@ -79,6 +79,7 @@ function SetPasswordPage(): React.ReactElement {
   })
 
   const mutation = useMutation({
+    meta: { successToast: false, errorToast: false },
     mutationFn: async (data: SetPasswordForm) => {
       const { error, response } = await setNewPassword({
         client: baseClient,

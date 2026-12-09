@@ -2,6 +2,7 @@ import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
+  type MutationMeta,
   type UseMutationResult,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
@@ -29,6 +30,7 @@ import {
   update2Mutation,
 } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 
 interface ListOptions {
   page: number
@@ -70,14 +72,12 @@ function useInvalidateRoles(): () => void {
   }
 }
 
-export function useCreateRole(): UseMutationResult<
-  Create1Response,
-  Create1Error,
-  Options<Create1Data>
-> {
+export function useCreateRole(
+  meta?: MutationMeta,
+): UseMutationResult<Create1Response, Create1Error, Options<Create1Data>> {
   const invalidate = useInvalidateRoles()
   return useMutation({
-    ...create1Mutation({ client: authenticatedClient }),
+    ...withMeta(create1Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }
@@ -88,26 +88,22 @@ export function useCreateRole(): UseMutationResult<
  * contain `name` — the backend rejects renaming. Send an emptied description as
  * `null`: an omitted field keeps its old value.
  */
-export function useUpdateRole(): UseMutationResult<
-  Update2Response,
-  Update2Error,
-  Options<Update2Data>
-> {
+export function useUpdateRole(
+  meta?: MutationMeta,
+): UseMutationResult<Update2Response, Update2Error, Options<Update2Data>> {
   const invalidate = useInvalidateRoles()
   return useMutation({
-    ...update2Mutation({ client: authenticatedClient }),
+    ...withMeta(update2Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }
 
-export function useDeleteRole(): UseMutationResult<
-  Delete1Response,
-  Delete1Error,
-  Options<Delete1Data>
-> {
+export function useDeleteRole(
+  meta?: MutationMeta,
+): UseMutationResult<Delete1Response, Delete1Error, Options<Delete1Data>> {
   const invalidate = useInvalidateRoles()
   return useMutation({
-    ...delete1Mutation({ client: authenticatedClient }),
+    ...withMeta(delete1Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }
@@ -119,18 +115,6 @@ export interface ToggleRoleRightVariables {
 
 interface ToggleRoleRightContext {
   previousRoles: PageRole | undefined
-}
-
-/**
- * Success/error side effects (toasts). These belong on the mutation itself
- * rather than on the `mutate()` call: the optimistic cache write re-renders the
- * matrix and remounts the table cell that issued the toggle, and per-call
- * callbacks are dropped when their component unmounts before the request
- * settles. Mutation-level callbacks always run.
- */
-export interface ToggleRoleRightCallbacks {
-  onSuccess?: () => void
-  onError?: () => void
 }
 
 /**
@@ -147,7 +131,7 @@ export interface ToggleRoleRightCallbacks {
  */
 export function useToggleRoleRight(
   roleName: string,
-  callbacks: ToggleRoleRightCallbacks = {},
+  meta?: MutationMeta,
 ): UseMutationResult<
   Update2Response,
   Update2Error,
@@ -183,10 +167,9 @@ export function useToggleRoleRight(
 
       return { previousRoles }
     },
-    onSuccess: () => callbacks.onSuccess?.(),
+    meta: { ...update2Mutation().meta, ...meta },
     onError: (_error, _variables, context) => {
       queryClient.setQueryData(queryKey, context?.previousRoles)
-      callbacks.onError?.()
     },
     onSettled: invalidate,
   })

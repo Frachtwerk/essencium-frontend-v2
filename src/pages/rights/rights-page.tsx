@@ -1,7 +1,6 @@
 import { getRouteApi } from '@tanstack/react-router'
 import type { SortingState, Updater } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { DataTable, type DataTableColumnDef } from '@/components/data-table'
 import { PageHeader } from '@/components/layout/page-header'
@@ -38,9 +37,8 @@ function RoleRightCheckbox({
 }: RoleRightCheckboxProps): React.ReactElement {
   const { t } = useTranslation()
   const { mutate: toggleRight } = useToggleRoleRight(roleName, {
-    onSuccess: () =>
-      toast.success(t('rights.updateSuccess', { name: roleName })),
-    onError: () => toast.error(t('rights.updateError', { name: roleName })),
+    successToast: t('rights.updateSuccess', { name: roleName }),
+    errorToast: t('rights.updateError', { name: roleName }),
   })
 
   return (

@@ -7,7 +7,6 @@ import {
 import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { CanAccess } from '@/components/shared/can-access'
 import {
@@ -44,8 +43,14 @@ export function UserRowActions({
   const { t } = useTranslation()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [terminateOpen, setTerminateOpen] = useState(false)
-  const deleteUser = useDeleteUser()
-  const terminateUser = useTerminateUser()
+  const deleteUser = useDeleteUser({
+    successToast: 'users.deleteSuccess',
+    errorToast: 'users.deleteError',
+  })
+  const terminateUser = useTerminateUser({
+    successToast: 'users.terminateSuccess',
+    errorToast: 'users.terminateError',
+  })
   const { data: currentUser } = useCurrentUser()
 
   const isDefault = isDefaultUser(user.email)
@@ -58,10 +63,8 @@ export function UserRowActions({
       { path: { id: String(user.id) } },
       {
         onSuccess: () => {
-          toast.success(t('users.deleteSuccess'))
           setDeleteOpen(false)
         },
-        onError: () => toast.error(t('users.deleteError')),
       },
     )
   }
@@ -72,10 +75,8 @@ export function UserRowActions({
       { path: { id: String(user.id) } },
       {
         onSuccess: () => {
-          toast.success(t('users.terminateSuccess'))
           setTerminateOpen(false)
         },
-        onError: () => toast.error(t('users.terminateError')),
       },
     )
   }
