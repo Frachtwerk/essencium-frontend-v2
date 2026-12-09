@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import {
   defaultRoleFormValues,
@@ -51,8 +50,14 @@ export function RoleFormDialog({
   const { data: rightsPage } = useAllRights()
   const rights = rightsPage.content ?? []
 
-  const createRole = useCreateRole()
-  const updateRole = useUpdateRole()
+  const createRole = useCreateRole({
+    successToast: 'roles.createSuccess',
+    errorToast: 'roles.saveError',
+  })
+  const updateRole = useUpdateRole({
+    successToast: 'roles.updateSuccess',
+    errorToast: 'roles.saveError',
+  })
   const isSubmitting = createRole.isPending || updateRole.isPending
 
   const form = useForm<RoleFormValues>({
@@ -75,12 +80,8 @@ export function RoleFormDialog({
   function handleSubmit(values: RoleFormValues): void {
     const callbacks = {
       onSuccess: () => {
-        toast.success(
-          role ? t('roles.updateSuccess') : t('roles.createSuccess'),
-        )
         onOpenChange(false)
       },
-      onError: () => toast.error(t('roles.saveError')),
     }
     if (role) {
       updateRole.mutate(

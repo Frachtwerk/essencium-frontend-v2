@@ -2,6 +2,7 @@ import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
+  type MutationMeta,
   type UseMutationResult,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
@@ -36,6 +37,7 @@ import {
   updateMutation,
 } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 
 interface ListOptions {
   page: number
@@ -81,14 +83,12 @@ export function useFindByIdUser(
   return useSuspenseQuery(getFindByIdUserQueryOptions(id))
 }
 
-export function useCreateUser(): UseMutationResult<
-  CreateResponse,
-  CreateError,
-  Options<CreateData>
-> {
+export function useCreateUser(
+  meta?: MutationMeta,
+): UseMutationResult<CreateResponse, CreateError, Options<CreateData>> {
   const queryClient = useQueryClient()
   return useMutation({
-    ...createMutation({ client: authenticatedClient }),
+    ...withMeta(createMutation({ client: authenticatedClient }), meta),
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: findAllQueryKey({ client: authenticatedClient }),
@@ -97,14 +97,12 @@ export function useCreateUser(): UseMutationResult<
   })
 }
 
-export function useUpdateUser(): UseMutationResult<
-  UpdateResponse,
-  UpdateError,
-  Options<UpdateData>
-> {
+export function useUpdateUser(
+  meta?: MutationMeta,
+): UseMutationResult<UpdateResponse, UpdateError, Options<UpdateData>> {
   const queryClient = useQueryClient()
   return useMutation({
-    ...updateMutation({ client: authenticatedClient }),
+    ...withMeta(updateMutation({ client: authenticatedClient }), meta),
     onSuccess: (updated, variables) => {
       queryClient.setQueryData(
         findByIdQueryKey({
@@ -120,14 +118,12 @@ export function useUpdateUser(): UseMutationResult<
   })
 }
 
-export function useDeleteUser(): UseMutationResult<
-  DeleteResponse,
-  DeleteError,
-  Options<DeleteData>
-> {
+export function useDeleteUser(
+  meta?: MutationMeta,
+): UseMutationResult<DeleteResponse, DeleteError, Options<DeleteData>> {
   const queryClient = useQueryClient()
   return useMutation({
-    ...deleteMutation({ client: authenticatedClient }),
+    ...withMeta(deleteMutation({ client: authenticatedClient }), meta),
     onSuccess: () => {
       void queryClient.invalidateQueries({
         queryKey: findAllQueryKey({ client: authenticatedClient }),
@@ -136,10 +132,14 @@ export function useDeleteUser(): UseMutationResult<
   })
 }
 
-export function useTerminateUser(): UseMutationResult<
+export function useTerminateUser(
+  meta?: MutationMeta,
+): UseMutationResult<
   TerminateResponse,
   TerminateError,
   Options<TerminateData>
 > {
-  return useMutation(terminateMutation({ client: authenticatedClient }))
+  return useMutation(
+    withMeta(terminateMutation({ client: authenticatedClient }), meta),
+  )
 }

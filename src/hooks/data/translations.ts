@@ -2,6 +2,7 @@ import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
+  type MutationMeta,
   type UseMutationResult,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
@@ -21,6 +22,7 @@ import {
   updateSingleTranslationMutation,
 } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 import {
   parseTranslationFile,
   TRANSLATION_LOCALES,
@@ -59,29 +61,39 @@ function useInvalidateTranslations(): () => void {
   }
 }
 
-export function useUpdateTranslation(): UseMutationResult<
+export function useUpdateTranslation(
+  meta?: MutationMeta,
+): UseMutationResult<
   UpdateSingleTranslationResponse,
   UpdateSingleTranslationError,
   Options<UpdateSingleTranslationData>
 > {
   const invalidate = useInvalidateTranslations()
   return useMutation({
-    ...updateSingleTranslationMutation({
-      client: authenticatedClient,
-      bodySerializer: body => body,
-    }),
+    ...withMeta(
+      updateSingleTranslationMutation({
+        client: authenticatedClient,
+        bodySerializer: body => body,
+      }),
+      meta,
+    ),
     onSuccess: invalidate,
   })
 }
 
-export function useDeleteTranslation(): UseMutationResult<
+export function useDeleteTranslation(
+  meta?: MutationMeta,
+): UseMutationResult<
   unknown,
   DeleteTranslationError,
   Options<DeleteTranslationData>
 > {
   const invalidate = useInvalidateTranslations()
   return useMutation({
-    ...deleteTranslationMutation({ client: authenticatedClient }),
+    ...withMeta(
+      deleteTranslationMutation({ client: authenticatedClient }),
+      meta,
+    ),
     onSuccess: invalidate,
   })
 }

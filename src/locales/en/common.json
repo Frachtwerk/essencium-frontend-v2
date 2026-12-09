@@ -25,7 +25,7 @@
     "setPasswordPending": "Setting password...",
     "ssoLogin": "Or sign in with",
     "ssoLoading": "Processing login...",
-    "logoutFailed": "Logout failed"
+    "logoutSuccess": "You have been logged out"
   },
   "common": {
     "appName": "Essencium",
@@ -63,7 +63,8 @@
       "specialCharacter": "A special character"
     },
     "clearSearch": "Clear search",
-    "toDashboard": "To Dashboard"
+    "toDashboard": "To Dashboard",
+    "close": "Close"
   },
   "error": {
     "title": "An error occurred",
@@ -377,5 +378,15 @@
       "subject": "Please enter a subject",
       "message": "Please enter a message"
     }
+  },
+  "toast": {
+    "success": "Action successful",
+    "created": "Entry created successfully",
+    "updated": "Entry updated successfully",
+    "deleted": "Entry deleted successfully",
+    "failed": "Action failed. Please try again.",
+    "createFailed": "Entry could not be created",
+    "updateFailed": "Entry could not be updated",
+    "deleteFailed": "Entry could not be deleted"
   }
 }

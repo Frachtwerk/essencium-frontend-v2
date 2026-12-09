@@ -3,7 +3,6 @@ import { getRouteApi } from '@tanstack/react-router'
 import type { SortingState, Updater } from '@tanstack/react-table'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { ApiTokenFormDialog } from './api-token-form-dialog'
 import type { ApiTokenFormValues } from './api-token-form-schema'
@@ -40,9 +39,18 @@ export function MyApiTokensView({
   const { page, size, sort } = route.useSearch()
   const { data: tokensPage } = useFindAllApiTokens({ page, size, sort })
   const navigate = route.useNavigate()
-  const createApiToken = useCreateApiToken()
-  const revokeApiToken = useRevokeApiToken()
-  const deleteApiToken = useDeleteApiToken()
+  const createApiToken = useCreateApiToken({
+    successToast: 'apiTokens.createSuccess',
+    errorToast: 'apiTokens.saveError',
+  })
+  const revokeApiToken = useRevokeApiToken({
+    successToast: 'apiTokens.revokeSuccess',
+    errorToast: 'apiTokens.revokeError',
+  })
+  const deleteApiToken = useDeleteApiToken({
+    successToast: 'apiTokens.deleteSuccess',
+    errorToast: 'apiTokens.deleteError',
+  })
 
   const sorting = parseSort(sort)
 
@@ -74,11 +82,9 @@ export function MyApiTokensView({
       { body },
       {
         onSuccess: created => {
-          toast.success(t('apiTokens.createSuccess'))
           setFormOpen(false)
           setCreatedToken(created)
         },
-        onError: () => toast.error(t('apiTokens.saveError')),
       },
     )
   }
@@ -92,10 +98,8 @@ export function MyApiTokensView({
       },
       {
         onSuccess: () => {
-          toast.success(t('apiTokens.revokeSuccess'))
           setTokenToRevoke(undefined)
         },
-        onError: () => toast.error(t('apiTokens.revokeError')),
       },
     )
   }
@@ -106,10 +110,8 @@ export function MyApiTokensView({
       { path: { id: tokenToDelete.id as unknown as number } },
       {
         onSuccess: () => {
-          toast.success(t('apiTokens.deleteSuccess'))
           setTokenToDelete(undefined)
         },
-        onError: () => toast.error(t('apiTokens.deleteError')),
       },
     )
   }

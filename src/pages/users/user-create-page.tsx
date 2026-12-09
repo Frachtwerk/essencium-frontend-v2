@@ -1,6 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 
 import { UserForm } from './user-form'
 import type { UserFormValues } from './user-form-schema'
@@ -13,7 +12,10 @@ import { useCreateUser } from '@/hooks/data/users'
 export function UserCreatePage(): React.ReactElement {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const createUser = useCreateUser()
+  const createUser = useCreateUser({
+    successToast: 'users.createSuccess',
+    errorToast: 'users.saveError',
+  })
 
   function handleSubmit(values: UserFormValues): void {
     const body: UserDtoWritable = {
@@ -31,10 +33,8 @@ export function UserCreatePage(): React.ReactElement {
       { body },
       {
         onSuccess: () => {
-          toast.success(t('users.createSuccess'))
           void navigate({ to: '/users' })
         },
-        onError: () => toast.error(t('users.saveError')),
       },
     )
   }

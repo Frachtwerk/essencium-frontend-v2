@@ -2,6 +2,7 @@ import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
+  type MutationMeta,
   type UseMutationResult,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
@@ -34,6 +35,7 @@ import {
   update5Mutation,
 } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
+import { withMeta } from '@/lib/mutation-toast'
 
 interface ListOptions {
   page: number
@@ -105,14 +107,12 @@ function useInvalidateApiTokens(): () => void {
   }
 }
 
-export function useCreateApiToken(): UseMutationResult<
-  Create3Response,
-  Create3Error,
-  Options<Create3Data>
-> {
+export function useCreateApiToken(
+  meta?: MutationMeta,
+): UseMutationResult<Create3Response, Create3Error, Options<Create3Data>> {
   const invalidate = useInvalidateApiTokens()
   return useMutation({
-    ...create3Mutation({ client: authenticatedClient }),
+    ...withMeta(create3Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }
@@ -123,14 +123,12 @@ export function useCreateApiToken(): UseMutationResult<
  * `type: integer` for this endpoint — the generated `Delete3Data.path.id`
  * type is `number` as a result. Cast at the call site;
  */
-export function useDeleteApiToken(): UseMutationResult<
-  Delete3Response,
-  Delete3Error,
-  Options<Delete3Data>
-> {
+export function useDeleteApiToken(
+  meta?: MutationMeta,
+): UseMutationResult<Delete3Response, Delete3Error, Options<Delete3Data>> {
   const invalidate = useInvalidateApiTokens()
   return useMutation({
-    ...delete3Mutation({ client: authenticatedClient }),
+    ...withMeta(delete3Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }
@@ -142,14 +140,12 @@ export function useDeleteApiToken(): UseMutationResult<
  * schema for it. Same UUID/`number` path-id mismatch as
  * {@link useDeleteApiToken}.
  */
-export function useRevokeApiToken(): UseMutationResult<
-  Update5Response,
-  Update5Error,
-  Options<Update5Data>
-> {
+export function useRevokeApiToken(
+  meta?: MutationMeta,
+): UseMutationResult<Update5Response, Update5Error, Options<Update5Data>> {
   const invalidate = useInvalidateApiTokens()
   return useMutation({
-    ...update5Mutation({ client: authenticatedClient }),
+    ...withMeta(update5Mutation({ client: authenticatedClient }), meta),
     onSuccess: invalidate,
   })
 }

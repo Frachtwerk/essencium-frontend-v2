@@ -11,7 +11,7 @@ import {
 
 export interface AuthContextValue {
   login: (username: string, password: string) => Promise<void>
-  logout: () => Promise<void>
+  logout: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
@@ -32,6 +32,10 @@ export function AuthProvider({
 
   const logoutMutation = useMutation({
     mutationFn: () => authLogout(),
+    meta: {
+      successToast: 'auth.logoutSuccess',
+      errorToast: 'auth.logoutFailed',
+    },
     onSettled: async () => {
       resetAuth()
 
@@ -40,10 +44,10 @@ export function AuthProvider({
     },
   })
 
-  const logout = useCallback(
-    () => logoutMutation.mutateAsync(),
-    [logoutMutation],
-  )
+  const logout = useCallback(() => {
+    if (logoutMutation.isPending) return
+    logoutMutation.mutate()
+  }, [logoutMutation])
 
   return <AuthContext value={{ login, logout }}>{children}</AuthContext>
 }
