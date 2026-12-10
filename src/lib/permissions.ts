@@ -25,6 +25,8 @@ export const RIGHTS = {
   TRANSLATION_DELETE: 'TRANSLATION_DELETE',
   API_TOKEN: 'API_TOKEN',
   API_TOKEN_ADMIN: 'API_TOKEN_ADMIN',
+  SESSION_TOKEN_ADMIN: 'SESSION_TOKEN_ADMIN',
+  API_DEVELOPER: 'API_DEVELOPER',
 } as const
 
 export type Right = (typeof RIGHTS)[keyof typeof RIGHTS] | (string & {})
