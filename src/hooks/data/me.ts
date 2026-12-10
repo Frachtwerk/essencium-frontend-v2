@@ -1,4 +1,5 @@
 import {
+  type DefaultError,
   useMutation,
   useQueryClient,
   useSuspenseQuery,
@@ -7,14 +8,10 @@ import {
 } from '@tanstack/react-query'
 
 import type {
-  GetMeError,
-  GetMyRightsError,
   GrantedAuthority,
   Options,
-  UpdateMePartialError,
   UpdateMePartialResponse,
   UpdatePasswordData,
-  UpdatePasswordError,
   UpdatePasswordResponse,
   UserRepresentation,
 } from '@/generated/client'
@@ -46,7 +43,7 @@ export interface UpdateMePartialBody {
 
 export function useGetMe(): UseSuspenseQueryResult<
   UserRepresentation,
-  GetMeError
+  DefaultError
 > {
   return useSuspenseQuery(getMeOptions({ client: authenticatedClient }))
 }
@@ -54,14 +51,14 @@ export function useGetMe(): UseSuspenseQueryResult<
 /** The current user's own rights — for own-rights-only selection (e.g. API token creation). */
 export function useMyRights(): UseSuspenseQueryResult<
   Array<GrantedAuthority>,
-  GetMyRightsError
+  DefaultError
 > {
   return useSuspenseQuery(getMyRightsOptions({ client: authenticatedClient }))
 }
 
 export function useUpdateMePartial(): UseMutationResult<
   UpdateMePartialResponse,
-  UpdateMePartialError,
+  DefaultError,
   { body: UpdateMePartialBody }
 > {
   const queryClient = useQueryClient()
@@ -85,7 +82,7 @@ export function useUpdateMePartial(): UseMutationResult<
 
 export function useUpdateMePassword(): UseMutationResult<
   UpdatePasswordResponse,
-  UpdatePasswordError,
+  DefaultError,
   Options<UpdatePasswordData>
 > {
   const queryClient = useQueryClient()

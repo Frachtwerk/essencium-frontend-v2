@@ -1,9 +1,10 @@
 import {
+  type DefaultError,
   useSuspenseQuery,
   type UseSuspenseQueryResult,
 } from '@tanstack/react-query'
 
-import type { FindAll5Error, PageRight } from '@/generated/client'
+import type { PageRight } from '@/generated/client'
 import { findAll5Options } from '@/generated/client/@tanstack/react-query.gen'
 import { authenticatedClient } from '@/lib/auth-store'
 
@@ -28,14 +29,14 @@ export function getFindAllRightsQueryOptions(
 /** Paginated rights — for the rights matrix. */
 export function useFindAllRights(
   options: ListOptions,
-): UseSuspenseQueryResult<PageRight, FindAll5Error> {
+): UseSuspenseQueryResult<PageRight, DefaultError> {
   return useSuspenseQuery(getFindAllRightsQueryOptions(options))
 }
 
 /** All rights (single large page) — for the role rights selection. */
 export function useAllRights(): UseSuspenseQueryResult<
   PageRight,
-  FindAll5Error
+  DefaultError
 > {
   return useSuspenseQuery(
     findAll5Options({
