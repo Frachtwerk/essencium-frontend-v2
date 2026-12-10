@@ -1,4 +1,5 @@
 import {
+  type DefaultError,
   useMutation,
   useQueryClient,
   useSuspenseQuery,
@@ -8,11 +9,8 @@ import {
 
 import type {
   DeleteTranslationData,
-  DeleteTranslationError,
-  GetTranslationFileError,
   Options,
   UpdateSingleTranslationData,
-  UpdateSingleTranslationError,
   UpdateSingleTranslationResponse,
 } from '@/generated/client'
 import {
@@ -41,7 +39,7 @@ export function getTranslationsQueryOptions(
 
 export function useTranslations(
   locale: TranslationLocale,
-): UseSuspenseQueryResult<TranslationEntry[], GetTranslationFileError> {
+): UseSuspenseQueryResult<TranslationEntry[], DefaultError> {
   return useSuspenseQuery({
     ...getTranslationsQueryOptions(locale),
     select: parseTranslationFile,
@@ -61,7 +59,7 @@ function useInvalidateTranslations(): () => void {
 
 export function useUpdateTranslation(): UseMutationResult<
   UpdateSingleTranslationResponse,
-  UpdateSingleTranslationError,
+  DefaultError,
   Options<UpdateSingleTranslationData>
 > {
   const invalidate = useInvalidateTranslations()
@@ -76,7 +74,7 @@ export function useUpdateTranslation(): UseMutationResult<
 
 export function useDeleteTranslation(): UseMutationResult<
   unknown,
-  DeleteTranslationError,
+  DefaultError,
   Options<DeleteTranslationData>
 > {
   const invalidate = useInvalidateTranslations()

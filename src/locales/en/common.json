@@ -283,7 +283,8 @@
       "description": "Description",
       "validUntil": "Expiry date",
       "validUntilHint": "If left empty, the token automatically expires after {{days}} days.",
-      "rights": "Rights"
+      "rights": "Rights",
+      "noRights": "You have no rights that are allowed in an API token."
     },
     "validation": {
       "description": "Please enter a description",

@@ -1,4 +1,5 @@
 import {
+  type DefaultError,
   useMutation,
   useQueryClient,
   useSuspenseQuery,
@@ -8,19 +9,13 @@ import {
 
 import type {
   Create3Data,
-  Create3Error,
   Create3Response,
   Delete3Data,
-  Delete3Error,
   Delete3Response,
-  FindAll3Error,
-  FindAllAdminError,
   FindAllAdminResponse,
-  GetTokenExpirationInfoError,
   Options,
   PageApiTokenRepresentation,
   Update5Data,
-  Update5Error,
   Update5Response,
 } from '@/generated/client'
 import {
@@ -53,7 +48,7 @@ export function getFindAllApiTokensQueryOptions(
 
 export function useFindAllApiTokens(
   options: ListOptions,
-): UseSuspenseQueryResult<PageApiTokenRepresentation, FindAll3Error> {
+): UseSuspenseQueryResult<PageApiTokenRepresentation, DefaultError> {
   return useSuspenseQuery(getFindAllApiTokensQueryOptions(options))
 }
 
@@ -76,7 +71,7 @@ export function getFindAllAdminApiTokensQueryOptions(): ReturnType<
  */
 export function useFindAllAdminApiTokens(): UseSuspenseQueryResult<
   FindAllAdminResponse,
-  FindAllAdminError
+  DefaultError
 > {
   return useSuspenseQuery(getFindAllAdminApiTokensQueryOptions())
 }
@@ -84,7 +79,7 @@ export function useFindAllAdminApiTokens(): UseSuspenseQueryResult<
 /** Default token validity (in seconds) applied by the backend when `validUntil` is omitted. */
 export function useTokenExpirationInfo(): UseSuspenseQueryResult<
   number,
-  GetTokenExpirationInfoError
+  DefaultError
 > {
   return useSuspenseQuery(
     getTokenExpirationInfoOptions({ client: authenticatedClient }),
@@ -107,7 +102,7 @@ function useInvalidateApiTokens(): () => void {
 
 export function useCreateApiToken(): UseMutationResult<
   Create3Response,
-  Create3Error,
+  DefaultError,
   Options<Create3Data>
 > {
   const invalidate = useInvalidateApiTokens()
@@ -125,7 +120,7 @@ export function useCreateApiToken(): UseMutationResult<
  */
 export function useDeleteApiToken(): UseMutationResult<
   Delete3Response,
-  Delete3Error,
+  DefaultError,
   Options<Delete3Data>
 > {
   const invalidate = useInvalidateApiTokens()
@@ -144,7 +139,7 @@ export function useDeleteApiToken(): UseMutationResult<
  */
 export function useRevokeApiToken(): UseMutationResult<
   Update5Response,
-  Update5Error,
+  DefaultError,
   Options<Update5Data>
 > {
   const invalidate = useInvalidateApiTokens()

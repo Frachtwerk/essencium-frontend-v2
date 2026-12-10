@@ -1,4 +1,17 @@
 import type { Badge } from '@/components/ui/badge'
+import { RIGHTS } from '@/lib/permissions'
+
+/**
+ * Rights the backend (4.x) never allows in an API token — requesting one
+ * fails with 400. Projects can exclude more via
+ * `app.auth.token.excluded-rights`; those are not visible to the frontend.
+ */
+export const TOKEN_EXCLUDED_RIGHTS: ReadonlySet<string> = new Set([
+  RIGHTS.API_TOKEN,
+  RIGHTS.API_TOKEN_ADMIN,
+  RIGHTS.SESSION_TOKEN_ADMIN,
+  RIGHTS.API_DEVELOPER,
+])
 
 export const TOKEN_STATUS = {
   ACTIVE: 'ACTIVE',
