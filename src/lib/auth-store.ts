@@ -23,9 +23,9 @@ export const authenticatedClient = createClient({
   baseUrl: API_BASE_URL,
 })
 
-// The generated client only sends an Authorization header for operations with
-// an OpenAPI `security` scheme, and this spec doesn't declare one anywhere —
-// so we set the header here instead.
+// The spec declares bearer auth, but the generated client only sends it when
+// the client gets an `auth` option. We keep the token in this module instead,
+// so the interceptor sets the header.
 authenticatedClient.interceptors.request.use(request => {
   if (accessToken && !request.headers.has('Authorization')) {
     request.headers.set('Authorization', `Bearer ${accessToken}`)

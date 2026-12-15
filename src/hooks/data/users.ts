@@ -1,4 +1,5 @@
 import {
+  type DefaultError,
   useMutation,
   useQueryClient,
   useSuspenseQuery,
@@ -8,20 +9,14 @@ import {
 
 import type {
   CreateData,
-  CreateError,
   CreateResponse,
   DeleteData,
-  DeleteError,
   DeleteResponse,
-  FindAllError,
-  FindByIdError,
   Options,
   PageUserRepresentation,
   TerminateData,
-  TerminateError,
   TerminateResponse,
   UpdateData,
-  UpdateError,
   UpdateResponse,
   UserRepresentation,
 } from '@/generated/client'
@@ -65,7 +60,7 @@ export function getFindAllUsersQueryOptions(
 
 export function useFindAllUsers(
   options: ListOptions,
-): UseSuspenseQueryResult<PageUserRepresentation, FindAllError> {
+): UseSuspenseQueryResult<PageUserRepresentation, DefaultError> {
   return useSuspenseQuery(getFindAllUsersQueryOptions(options))
 }
 
@@ -77,13 +72,13 @@ export function getFindByIdUserQueryOptions(
 
 export function useFindByIdUser(
   id: number,
-): UseSuspenseQueryResult<UserRepresentation, FindByIdError> {
+): UseSuspenseQueryResult<UserRepresentation, DefaultError> {
   return useSuspenseQuery(getFindByIdUserQueryOptions(id))
 }
 
 export function useCreateUser(): UseMutationResult<
   CreateResponse,
-  CreateError,
+  DefaultError,
   Options<CreateData>
 > {
   const queryClient = useQueryClient()
@@ -99,7 +94,7 @@ export function useCreateUser(): UseMutationResult<
 
 export function useUpdateUser(): UseMutationResult<
   UpdateResponse,
-  UpdateError,
+  DefaultError,
   Options<UpdateData>
 > {
   const queryClient = useQueryClient()
@@ -122,7 +117,7 @@ export function useUpdateUser(): UseMutationResult<
 
 export function useDeleteUser(): UseMutationResult<
   DeleteResponse,
-  DeleteError,
+  DefaultError,
   Options<DeleteData>
 > {
   const queryClient = useQueryClient()
@@ -138,7 +133,7 @@ export function useDeleteUser(): UseMutationResult<
 
 export function useTerminateUser(): UseMutationResult<
   TerminateResponse,
-  TerminateError,
+  DefaultError,
   Options<TerminateData>
 > {
   return useMutation(terminateMutation({ client: authenticatedClient }))

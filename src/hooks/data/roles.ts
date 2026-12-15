@@ -1,4 +1,5 @@
 import {
+  type DefaultError,
   useMutation,
   useQueryClient,
   useSuspenseQuery,
@@ -8,16 +9,12 @@ import {
 
 import type {
   Create1Data,
-  Create1Error,
   Create1Response,
   Delete1Data,
-  Delete1Error,
   Delete1Response,
-  FindAll1Error,
   Options,
   PageRole,
   Update2Data,
-  Update2Error,
   Update2Response,
 } from '@/generated/client'
 import { update2 } from '@/generated/client'
@@ -44,7 +41,7 @@ export function getFindAllRolesQueryOptions(
 
 export function useFindAllRoles(
   options: ListOptions,
-): UseSuspenseQueryResult<PageRole, FindAll1Error> {
+): UseSuspenseQueryResult<PageRole, DefaultError> {
   return useSuspenseQuery(getFindAllRolesQueryOptions(options))
 }
 
@@ -57,7 +54,7 @@ export function getAllRolesQueryOptions(): ReturnType<typeof findAll1Options> {
 }
 
 /** All roles (single large page) — for select inputs. */
-export function useAllRoles(): UseSuspenseQueryResult<PageRole, FindAll1Error> {
+export function useAllRoles(): UseSuspenseQueryResult<PageRole, DefaultError> {
   return useSuspenseQuery(getAllRolesQueryOptions())
 }
 
@@ -72,7 +69,7 @@ function useInvalidateRoles(): () => void {
 
 export function useCreateRole(): UseMutationResult<
   Create1Response,
-  Create1Error,
+  DefaultError,
   Options<Create1Data>
 > {
   const invalidate = useInvalidateRoles()
@@ -90,7 +87,7 @@ export function useCreateRole(): UseMutationResult<
  */
 export function useUpdateRole(): UseMutationResult<
   Update2Response,
-  Update2Error,
+  DefaultError,
   Options<Update2Data>
 > {
   const invalidate = useInvalidateRoles()
@@ -102,7 +99,7 @@ export function useUpdateRole(): UseMutationResult<
 
 export function useDeleteRole(): UseMutationResult<
   Delete1Response,
-  Delete1Error,
+  DefaultError,
   Options<Delete1Data>
 > {
   const invalidate = useInvalidateRoles()
@@ -150,7 +147,7 @@ export function useToggleRoleRight(
   callbacks: ToggleRoleRightCallbacks = {},
 ): UseMutationResult<
   Update2Response,
-  Update2Error,
+  DefaultError,
   ToggleRoleRightVariables,
   ToggleRoleRightContext
 > {

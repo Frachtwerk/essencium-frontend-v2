@@ -32,6 +32,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useTokenExpirationInfo } from '@/hooks/data/api-tokens'
 import { useMyRights } from '@/hooks/data/me'
+import { TOKEN_EXCLUDED_RIGHTS } from '@/lib/api-tokens'
 import { zodFormResolver } from '@/lib/zod-resolver'
 
 interface ApiTokenFormDialogProps {
@@ -50,7 +51,9 @@ export function ApiTokenFormDialog({
   const { t } = useTranslation()
   const { data: myRights } = useMyRights()
   const availableRights = myRights.filter(
-    right => right.authority !== undefined,
+    right =>
+      right.authority !== undefined &&
+      !TOKEN_EXCLUDED_RIGHTS.has(right.authority),
   )
   const { data: expirationInfoSeconds } = useTokenExpirationInfo()
   const defaultExpirationDays = Math.round(
@@ -121,6 +124,11 @@ export function ApiTokenFormDialog({
                 <FormItem>
                   <FormLabel>{t('apiTokens.form.rights')}</FormLabel>
                   <div className="grid max-h-56 gap-2 overflow-y-auto rounded-md border p-3 sm:grid-cols-2">
+                    {availableRights.length === 0 && (
+                      <p className="text-muted-foreground text-sm sm:col-span-2">
+                        {t('apiTokens.form.noRights')}
+                      </p>
+                    )}
                     {availableRights.map(right => (
                       <Label
                         key={right.authority}

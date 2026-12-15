@@ -283,7 +283,8 @@
       "description": "Beschreibung",
       "validUntil": "Ablaufdatum",
       "validUntilHint": "Wird kein Datum angegeben, läuft der Token nach {{days}} Tagen automatisch ab.",
-      "rights": "Rechte"
+      "rights": "Rechte",
+      "noRights": "Sie haben keine Rechte, die in einem API-Token erlaubt sind."
     },
     "validation": {
       "description": "Bitte eine Beschreibung eingeben",
