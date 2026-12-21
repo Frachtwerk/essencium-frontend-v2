@@ -88,6 +88,7 @@
     }
   },
   "navigation": {
+    "skipToMainContent": "Zum Hauptinhalt springen",
     "menu": "Menü",
     "dashboard": "Dashboard",
     "users": "Benutzer",
