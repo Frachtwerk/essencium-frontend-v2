@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { Suspense, useState } from 'react'
 import { ErrorBoundary } from 'react-error-boundary'
+import { useTranslation } from 'react-i18next'
 
 import { ContentError } from '@/components/error-fallback'
 import { AppFooter } from '@/components/layout/app-footer'
@@ -24,21 +25,38 @@ export const Route = createFileRoute('/_authenticated')({
 })
 
 function AuthenticatedLayout(): React.ReactElement {
+  const { t } = useTranslation()
+
   const [searchOpen, setSearchOpen] = useState(false)
 
   return (
     <SidebarProvider>
+      <a
+        href="#main-content"
+        className="bg-background text-foreground ring-ring sr-only rounded-md shadow-md ring-2 outline-none focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2"
+      >
+        {t('navigation.skipToMainContent')}
+      </a>
+
       <AppSidebar />
+
       <SidebarInset>
         <AppHeader onOpenSearch={() => setSearchOpen(true)} />
+
         <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />
-        <div className="flex-1">
+
+        <div
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 scroll-mt-(--header-height) outline-none"
+        >
           <ErrorBoundary FallbackComponent={ContentError}>
             <Suspense fallback={<ContentSpinner />}>
               <Outlet />
             </Suspense>
           </ErrorBoundary>
         </div>
+
         <AppFooter />
       </SidebarInset>
     </SidebarProvider>

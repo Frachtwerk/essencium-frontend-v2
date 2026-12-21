@@ -15,6 +15,7 @@
  * slot mappings are stable, so only edit values here, never inline.
  */
 :root {
+  --header-height: 3.5rem;
   /* Primary scale (FW Cyan) */
   --primary-100: oklch(0.941 0.05 202.5);
   --primary-200: oklch(0.815 0.099 211.1);
